@@ -1,0 +1,234 @@
+/* app-v2.css — additional selectors not in style.css */
+
+/* ============================================================
+   STAT CARD
+   Order: icon + label, value, foot.
+   ============================================================ */
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 18px 20px;
+  min-height: 134px;
+}
+
+.stat .stat-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  margin-bottom: 10px;
+}
+
+.stat .stat-head .icon-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  flex-shrink: 0;
+}
+
+.stat .stat-label {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.stat .stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.stat .stat-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .stat { min-height: 118px; padding: 16px; }
+  .stat .stat-value { font-size: 22px; }
+}
+
+/* ============================================================
+   QUICK LINKS — ensure ArrowRight icon is styled
+   ============================================================ */
+.quick-links a > svg {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink-2);
+}
+.quick-links a:hover > svg {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* ============================================================
+   SECTION-HEADING eyebrow on landing (visible here)
+   ============================================================ */
+.section-heading .eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   PAGE-LEVEL eyebrow pill (re-enable for landing hero)
+   ============================================================ */
+.hero .tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   MONITORING
+   ============================================================ */
+.monitoring-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 900px) {
+  .monitoring-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   SPIN
+   ============================================================ */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   TOAST animation
+   ============================================================ */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+.toast { animation: toastIn .25s ease both; }
+
+/* ============================================================
+   MODAL animation
+   ============================================================ */
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+.modal { animation: modalIn .2s ease both; }
+
+/* ============================================================
+   RECOMMENDATION smart-rec body/stats spacing
+   ============================================================ */
+.smart-rec-body { margin-top: 14px; }
+.recommendation-card .smart-rec-top { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.recommendation-card .smart-rec-body { padding-top: 14px; }
+
+/* ============================================================
+   MBG PLANNER — aligned cards + full-width saved plan list
+   ============================================================ */
+.planner-grid { align-items: stretch; }
+.planner-card { display: flex; flex-direction: column; }
+.planner-card .form-row { margin-bottom: 0; }
+.planner-save { margin-top: auto; }
+.empty-note { padding: 20px 0; text-align: center; }
+
+.saved-plans { gap: 0; }
+.saved-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) auto auto;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 12px 0;
+}
+.saved-plan-main { min-width: 0; overflow-wrap: anywhere; }
+.saved-plan-stats { display: flex; flex-wrap: wrap; gap: 4px 22px; color: var(--muted); font-size: 12.5px; }
+.saved-plan-stats b { color: var(--ink); font-weight: 600; }
+@media (max-width: 720px) {
+  .saved-plan { grid-template-columns: minmax(0, 1fr) auto; }
+  .saved-plan-stats { grid-column: 1 / -1; }
+}
+
+/* ============================================================
+   USERS table avatar colour
+   ============================================================ */
+.user-avatar:nth-child(odd) { background: var(--lilac); }
+
+/* ============================================================
+   Dashboard two-col top gap
+   ============================================================ */
+.dashboard-grid { margin-top: 0; }
+
+/* ============================================================
+   Foods table category tag colours
+   ============================================================ */
+.tag.joy { background: var(--lime-soft); color: #3a4800; }
+
+/* ============================================================
+   Misc utility
+   ============================================================ */
+.full { width: 100%; }
+.home-content { max-width: 1200px; }
+
+.dashboard-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+@media (min-width: 1180px) {
+  .dashboard-stats:has(> :nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dashboard-stats > :nth-child(7) { grid-area: 1 / 4 / span 2 / span 1; justify-content: center; padding: 26px; }
+  .dashboard-stats > :nth-child(7) .stat-head { margin-bottom: 14px; }
+  .dashboard-stats > :nth-child(7) .stat-value { font-size: clamp(28px, 2.3vw, 40px); }
+  .dashboard-stats > :nth-child(7) .stat-foot { margin-top: 0; padding-top: 0; }
+}
+
+/* One shared gutter between page sections, including consecutive chart rows. */
+.main .content { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: clamp(16px, 2vw, 20px); }
+.main .content > :not(.modal-backdrop) { margin-block: 0; min-width: 0; }
+.content :is(.two-col, .stack, .hospital-grid, .planner-grid) > * { min-width: 0; }
+
+/* Keep shared controls usable when headings or action labels wrap. */
+.card, .stack, .card-title > *, .search input { min-width: 0; }
+.card-title, .table-actions, .action-group, .filter-pills { flex-wrap: wrap; }
+.table-actions .search { max-width: 100%; }
+.card-title h3, .recipe-ing-chip, .recipe-header h3 { overflow-wrap: anywhere; }
+
+.recipe-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  margin-top: 16px;
+}
+.card.recipe-card { border: 1px solid var(--line); padding: clamp(14px, 2vw, 22px); }
+.recipe-card > div:first-child { display: grid; gap: 14px; }
+.recipe-header .table-buttons { flex-shrink: 0; }
+.recipe-card-footer { border-top: 1px solid var(--line); padding-top: 12px; gap: 8px; }
+.recipe-nutri-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 60px), 1fr)); }
+
+.modal.recipe-dialog { width: min(100%, 680px); max-height: calc(100dvh - 40px); overflow-y: auto; }
+.recipe-dialog .card-title { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.recipe-dialog .card-title h3 { margin: 0; }
+.recipe-dialog form { display: grid; gap: 16px; }
+.recipe-dialog form label, .recipe-dialog .form-row, .recipe-dialog .recipe-item-header { margin: 0; min-width: 0; }
+.recipe-dialog .recipe-item-header { border-top: 1px solid var(--line); padding-top: 16px; }
+.recipe-dialog .recipe-item-row { align-items: end; }
+.recipe-dialog .recipe-item-row :is(input,select) { height: 42px; }
+.recipe-dialog .modal-actions { margin: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 540px) {
+  .recipe-dialog .recipe-item-row { grid-template-columns: minmax(0,1fr) auto; }
+  .recipe-dialog .recipe-item-row label:first-child { grid-column: 1 / -1; }
+  .recipe-dialog .recipe-nutri-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
