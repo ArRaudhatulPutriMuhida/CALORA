@@ -384,8 +384,8 @@ export default function Recipes() {
                                         </select></label>
                                         <label>Jumlah<input
                                             type="number"
-                                            step="0.5"
-                                            min="0.1"
+                                            step="1"
+                                            min="1"
                                             value={item.qty}
                                             onChange={(event) => handleItemChange(index, 'qty', event.target.value)}
                                             title="Porsi / kuantitas bahan"
